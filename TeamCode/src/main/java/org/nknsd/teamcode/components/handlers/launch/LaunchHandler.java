@@ -77,53 +77,59 @@ public class LaunchHandler implements NKNComponent {
 
     @Override
     public void loop(ElapsedTime runtime, Telemetry telemetry) {
-        if (!enabled) {
+        if (enabled) {
+            leftLaunch.setPower(0.8);
+            rightLaunch.setPower(0.8);
+            //wPower = 0;
+            return;
+        } else {
             leftLaunch.setPower(0);
             rightLaunch.setPower(0);
             //wPower = 0;
             return;
         }
 
-        if (tpsChange) {
-            leftLaunch.setVelocity(targetTps);
-            rightLaunch.setVelocity(targetTps);
-            tpsChange = false;
-        }
-//
-        double timeElapsed = runtime.seconds() - previousRunTime;
-        if (timeElapsed < sampleInterval) {
-            return;
-        }
-//        int wMotorPosition = wMotor.getCurrentPosition();
-//        RobotLog.v("motor position " + wMotorPosition);
-//        ticks = Math.abs(wMotorPosition - wMotorPositionPrevious);
-//        RobotLog.v("ticks " + ticks);
-//        currentTps = ticks / timeElapsed;
-//        RobotLog.v("current tps " + currentTps);
 
-        if ((leftLaunch.getVelocity() > targetTps * lowerThreshold && leftLaunch.getVelocity() < targetTps * upperThreshold) &&
-                (rightLaunch.getVelocity() > targetTps * lowerThreshold && rightLaunch.getVelocity() < targetTps * upperThreshold)) {
-            confidenceNum++;
-        } else {
-            confidenceNum = 0;
-        }
-//        if (!powerLocked) {
-//            wPower = wPower + (pFactor * (targetTps - currentTps));
+//        if (tpsChange) {
+//            leftLaunch.setVelocity(targetTps);
+//            rightLaunch.setVelocity(targetTps);
+//            tpsChange = false;
 //        }
-//        wMotorPositionPrevious = wMotorPosition;
-        previousRunTime = runtime.seconds();
-//        if (wPower < 0) {
-//            wPower = 0;
+////
+//        double timeElapsed = runtime.seconds() - previousRunTime;
+//        if (timeElapsed < sampleInterval) {
+//            return;
 //        }
-//        if (wPower > 1) {
-//            wPower = 1;
-//        }
-//        if (targetTps * upperThreshold  * upperThreshold < currentTps) {
-//            wMotor.setPower(0);
-//        } else if (targetTps * lowerThreshold * lowerThreshold  > currentTps) {
-//            wMotor.setPower(1);
+////        int wMotorPosition = wMotor.getCurrentPosition();
+////        RobotLog.v("motor position " + wMotorPosition);
+////        ticks = Math.abs(wMotorPosition - wMotorPositionPrevious);
+////        RobotLog.v("ticks " + ticks);
+////        currentTps = ticks / timeElapsed;
+////        RobotLog.v("current tps " + currentTps);
+//
+//        if ((leftLaunch.getVelocity() > targetTps * lowerThreshold && leftLaunch.getVelocity() < targetTps * upperThreshold) &&
+//                (rightLaunch.getVelocity() > targetTps * lowerThreshold && rightLaunch.getVelocity() < targetTps * upperThreshold)) {
+//            confidenceNum++;
 //        } else {
-//            wMotor.setPower(wPower);
+//            confidenceNum = 0;
+//        }
+////        if (!powerLocked) {
+////            wPower = wPower + (pFactor * (targetTps - currentTps));
+////        }
+////        wMotorPositionPrevious = wMotorPosition;
+//        previousRunTime = runtime.seconds();
+////        if (wPower < 0) {
+////            wPower = 0;
+////        }
+////        if (wPower > 1) {
+////            wPower = 1;
+////        }
+////        if (targetTps * upperThreshold  * upperThreshold < currentTps) {
+////            wMotor.setPower(0);
+////        } else if (targetTps * lowerThreshold * lowerThreshold  > currentTps) {
+////            wMotor.setPower(1);
+////        } else {
+////            wMotor.setPower(wPower);
 //        }
     }
 
