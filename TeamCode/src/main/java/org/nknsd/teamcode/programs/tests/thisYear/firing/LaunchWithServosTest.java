@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.nknsd.teamcode.components.handlers.launch.Ball;
 import org.nknsd.teamcode.components.handlers.launch.LaunchHandler;
-import org.nknsd.teamcode.components.handlers.launch.LaunchServoHandler;
+import org.nknsd.teamcode.components.handlers.launch.LaunchSizingHandler;
 import org.nknsd.teamcode.components.utility.StateMachine;
 import org.nknsd.teamcode.frameworks.NKNComponent;
 import org.nknsd.teamcode.frameworks.NKNProgram;
@@ -19,13 +19,13 @@ public class LaunchWithServosTest extends NKNProgram {
     static class LaunchState extends StateMachine.State {
 
         final LaunchHandler launchHandler;
-        final LaunchServoHandler servoHandler;
+        final LaunchSizingHandler servoHandler;
         final int power;
         final int timeMS;
         final String callNext;
         final Ball ball;
 
-        LaunchState(LaunchHandler launchHandler, LaunchServoHandler servoHandler, int power, int timeMS, String callNext, Ball ball) {
+        LaunchState(LaunchHandler launchHandler, LaunchSizingHandler servoHandler, int power, int timeMS, String callNext, Ball ball) {
             this.launchHandler = launchHandler;
             this.servoHandler = servoHandler;
             this.power = power;
@@ -60,7 +60,7 @@ public class LaunchWithServosTest extends NKNProgram {
         components.add(launchHandler);
         telemetryEnabled.add(launchHandler);
 
-        LaunchServoHandler servoHandler = new LaunchServoHandler();
+        LaunchSizingHandler servoHandler = new LaunchSizingHandler();
         components.add(servoHandler);
         telemetryEnabled.add(servoHandler);
 
