@@ -45,7 +45,7 @@ public class MeetOneAutoNoLaunch extends NKNProgram {
         ConveyorHandler conveyorHandler = new ConveyorHandler();
         components.add(conveyorHandler);
         BallSystem ballSystem = new BallSystem();
-        ballSystem.link(conveyorHandler, intakeHandler, launchHandler);
+        //ballSystem.link(conveyorHandler, intakeHandler, launchHandler);
 
         StateMachine.INSTANCE.startAnonymous(new AutoTimedForwardState(powerInputMixer, 700, null));
     }

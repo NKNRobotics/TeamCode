@@ -19,7 +19,6 @@ public class LaunchSizingHandler implements NKNComponent {
         lLaunchServo.setPosition(ballSize.getServoPos());
         rLaunchServo.setPosition(ballSize.getServoPos());
         currentBall = ballSize;
-
     }
 
     @Override

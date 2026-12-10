@@ -1,7 +1,5 @@
 package org.nknsd.teamcode.controlSchemes.defaults;
 
-import android.provider.ContactsContract;
-
 import org.nknsd.teamcode.components.handlers.gamepad.GamePadHandler;
 import org.nknsd.teamcode.frameworks.NKNControlScheme;
 
@@ -63,40 +61,23 @@ public class IntakeControlScheme extends NKNControlScheme {
             }
         };
     }
-    public Callable<Boolean> startIntakeToggle(){
-        return new Callable<Boolean>() {
 
+    boolean backIntakeDelay = false;
+    public Callable<Boolean> startBackIntake(){
+        return new Callable<Boolean>(){
             @Override
             public Boolean call() throws Exception {
                 boolean button = GamePadHandler.GamepadButtons.Y.detect(gamePadHandler.getGamePad1());
-                if(button && !startIntakeDelay){
-                    startIntakeDelay = true;
+                if(!button){
+                    backIntakeDelay = false;
+                } else if (!backIntakeDelay){
                     return true;
-                } else if (!button){
-                    startIntakeDelay = false;
                 }
                 return false;
             }
         };
     }
 
-
-    public Callable<Boolean> reverseIntakeToggle(){
-        return new Callable<Boolean>() {
-
-            @Override
-            public Boolean call() throws Exception {
-                boolean button = GamePadHandler.GamepadButtons.X.detect(gamePadHandler.getGamePad1());
-                if(button && !reverseIntakeDelay){
-                    reverseIntakeDelay = true;
-                    return true;
-                } else if (!button){
-                    reverseIntakeDelay = false;
-                }
-                return false;
-            }
-        };
-    }
 //    public Callable<Boolean> scanSlots(){
 //        return new Callable<Boolean>() {
 //            @Override

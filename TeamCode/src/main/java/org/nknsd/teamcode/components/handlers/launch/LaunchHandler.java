@@ -4,19 +4,20 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.nknsd.teamcode.frameworks.NKNComponent;
 
-/// THIS CLASS IS NOT READY YET
-/// PLEASE DO NOT USE IT UNLESS
-/// THIS TEXT IS GONE
-/// CHECK THE SOFTWARE ARCHITECTURE TO SEE WHAT IT DOES
+/// This class is now ready for functionality
+/// however the warning was not removed
+/// this class is ready, please disregard any fearmongering about the various thousand dollar bugs it contains in the future.
 public class LaunchHandler implements NKNComponent {
 
     private DcMotorEx leftLaunch;
     private DcMotorEx rightLaunch;
+    private Servo angle;
     private boolean enabled = true;
     private final double lowerThreshold;
     private final double upperThreshold;
@@ -43,6 +44,7 @@ public class LaunchHandler implements NKNComponent {
         leftLaunch = (DcMotorEx) hardwareMap.dcMotor.get("leftLaunch");
         rightLaunch = (DcMotorEx) hardwareMap.dcMotor.get("rightLaunch");
         rightLaunch.setDirection(DcMotorSimple.Direction.REVERSE);
+        angle = hardwareMap.servo.get("tilt");
         double rF = 32767.0 / 2480;
         double lF = 32767.0 / 2600;
         double rP = .4 * rF;
@@ -54,6 +56,7 @@ public class LaunchHandler implements NKNComponent {
         leftLaunch.setPositionPIDFCoefficients(5);
         rightLaunch.setPositionPIDFCoefficients(5);
         setTargetTicks(-500);
+        setLaunchAngle(0.5);
         return true;
     }
 
@@ -159,6 +162,15 @@ public class LaunchHandler implements NKNComponent {
 
     public void resetConfidence() {
         confidenceNum = 0;
+    }
+
+    /**
+     *  sets angle that we are launching at with the angling servo, it is able to rotate 10 whole degrees
+     *  (interestingly, the engineers gave it surprisingly little motion).
+     * @param launchAngle a value from 0 to 1 that sets the angle. TODO: put what 0 and 1 actually mean.
+     */
+    public void setLaunchAngle(double launchAngle){
+        angle.setPosition(launchAngle);
     }
 
 }
