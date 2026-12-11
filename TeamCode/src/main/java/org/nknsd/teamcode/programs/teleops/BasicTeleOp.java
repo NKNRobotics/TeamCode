@@ -77,9 +77,11 @@ public class BasicTeleOp extends NKNProgram {
         //launcher stuff
         LaunchHandler launchHandler = new LaunchHandler(0.9, 1.1);
         components.add(launchHandler);
+        telemetryEnabled.add(launchHandler);
 
         LaunchSizingHandler sizingHandler = new LaunchSizingHandler();
         components.add(sizingHandler);
+        telemetryEnabled.add(sizingHandler);
 
         ConveyorHandler conveyorHandler = new ConveyorHandler();
         components.add(conveyorHandler);
@@ -89,5 +91,6 @@ public class BasicTeleOp extends NKNProgram {
         LaunchDriver launchDriver = new LaunchDriver();
         components.add(launchDriver);
         launchDriver.link(gamePadHandler, launchControlScheme, ballSystem);
+
     }
 }

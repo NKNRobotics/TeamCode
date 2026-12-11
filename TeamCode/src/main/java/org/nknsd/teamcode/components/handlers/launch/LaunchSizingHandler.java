@@ -58,7 +58,7 @@ public class LaunchSizingHandler implements NKNComponent {
     @Override
     public void doTelemetry(Telemetry telemetry) {
         telemetry.addData("left servo pos", lLaunchServo.getPosition());
-        telemetry.addData("left servo pos", lLaunchServo.getPosition());
+        telemetry.addData("right servo pos", rLaunchServo.getPosition());
         telemetry.addData("currently launching ", currentBall);
     }
 }

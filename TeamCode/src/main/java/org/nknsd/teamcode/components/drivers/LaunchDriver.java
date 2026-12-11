@@ -17,22 +17,42 @@ public class LaunchDriver implements NKNComponent {
     private LaunchControlScheme launchControlScheme;
     private BallSystem ballSystem;
 
-    Runnable startPollenLaunch = new Runnable(){
+//    Runnable startPollenLaunch = new Runnable(){
+//
+//        @Override
+//        public void run() {
+//            ballSystem.monoLaunch(Ball.POLLEN);
+//        }
+//    };
 
+    Runnable startPollenLaunch = new Runnable() {
         @Override
         public void run() {
-            ballSystem.monoLaunch(Ball.POLLEN);
+            ballSystem.launchWithSizeTEMP(Ball.POLLEN);
         }
     };
 
-    Runnable startNectarLaunch = new Runnable(){
+//    Runnable startNectarLaunch = new Runnable(){
+//
+//        @Override
+//        public void run() {
+//            ballSystem.monoLaunch(Ball.NECTAR);
+//        }
+//    };
 
+    Runnable startNectarLaunch = new Runnable() {
         @Override
         public void run() {
-            ballSystem.monoLaunch(Ball.NECTAR);
+            ballSystem.launchWithSizeTEMP(Ball.NECTAR);
         }
     };
 
+    Runnable stopLaunch = new Runnable() {
+        @Override
+        public void run() {
+            ballSystem.launchWithSizeTEMP(Ball.NONE);
+        }
+    };
     @Override
     public boolean init(Telemetry telemetry, HardwareMap hardwareMap, Gamepad gamepad1, Gamepad gamepad2) {
         return true;
@@ -47,6 +67,7 @@ public class LaunchDriver implements NKNComponent {
     public void start(ElapsedTime runtime, Telemetry telemetry) {
         gamePadHandler.addListener(launchControlScheme.startLaunch(), startPollenLaunch, "startPollenLaunch");
         gamePadHandler.addListener(launchControlScheme.startNectarLaunch(), startNectarLaunch, "startNectarLaunch");
+        gamePadHandler.addListener(launchControlScheme.stopLaunch(), stopLaunch, "stopLaunch");
     }
 
     @Override

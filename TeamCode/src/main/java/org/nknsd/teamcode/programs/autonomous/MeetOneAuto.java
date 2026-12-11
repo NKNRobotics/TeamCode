@@ -1,6 +1,7 @@
 package org.nknsd.teamcode.programs.autonomous;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.nknsd.teamcode.autoStates.AutoSimpleLaunchState;
 import org.nknsd.teamcode.autoStates.AutoTimedForwardState;
@@ -17,6 +18,7 @@ import org.nknsd.teamcode.frameworks.NKNProgram;
 
 import java.util.List;
 
+@Disabled
 @Autonomous(name = "Meet One Auto")
 public class MeetOneAuto extends NKNProgram {
 

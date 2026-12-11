@@ -17,8 +17,8 @@ public class LaunchSizeState extends StateMachine.State {
     private final LaunchSizingHandler sizingHandler;
     private final Ball currentBall;
 
-    private final int pollenLaunchSpeed = 1100;
-    private final int nectarLaunchSpeed = 1500;
+    private final int pollenLaunchSpeed = 1000;
+    private final int nectarLaunchSpeed = 2500;
     private final int backwardsTime = 300;
     private final int waitTime = 300;
     private final int stopTime = 5000;

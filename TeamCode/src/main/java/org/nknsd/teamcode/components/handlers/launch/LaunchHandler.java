@@ -55,8 +55,8 @@ public class LaunchHandler implements NKNComponent {
         rightLaunch.setVelocityPIDFCoefficients(lP, lI, 0, lF);
         leftLaunch.setPositionPIDFCoefficients(5);
         rightLaunch.setPositionPIDFCoefficients(5);
-        setTargetTicks(-500);
-        setLaunchAngle(0.5);
+        setTargetTicks(1500);
+        setLaunchAngle(1);
         return true;
     }
 
@@ -167,7 +167,7 @@ public class LaunchHandler implements NKNComponent {
     /**
      *  sets angle that we are launching at with the angling servo, it is able to rotate 10 whole degrees
      *  (interestingly, the engineers gave it surprisingly little motion).
-     * @param launchAngle a value from 0 to 1 that sets the angle. TODO: put what 0 and 1 actually mean.
+     * @param launchAngle a value from 0 to 1 that sets the angle. 0 is minimum angle, 1 is max.
      */
     public void setLaunchAngle(double launchAngle){
         angle.setPosition(launchAngle);

@@ -29,6 +29,7 @@ public class IntakeHandler implements NKNComponent {
     @Override
     public boolean init(Telemetry telemetry, HardwareMap hardwareMap, Gamepad gamepad1, Gamepad gamepad2) {
         intakeMotor = hardwareMap.dcMotor.get("intake");
+        intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 //        intakeBase1 = hardwareMap.servo.get("intakeBase1");
 //        intakeBase2 = hardwareMap.servo.get("intakeBase2");
 //        intakeSpin1 = hardwareMap.crservo.get("intakeSpin1");

@@ -14,7 +14,25 @@ public class BallSystem {
     private LaunchSizingHandler sizingHandler;
 
     private final int confidence = 5;
+    public void launchWithSizeTEMP(Ball ball){
+        if(ball == Ball.NONE){
 
+            sizingHandler.setLaunchSpacing(Ball.NONE);
+            launchHandler.setTargetTicks(1800);
+            conveyorHandler.startUp(1);
+
+        } else if (ball == Ball.POLLEN) {
+
+            sizingHandler.setLaunchSpacing(Ball.POLLEN);
+            launchHandler.setTargetTicks(1800);
+            conveyorHandler.startUp(0.4);
+        } else {
+            sizingHandler.setLaunchSpacing(Ball.NECTAR);
+            launchHandler.setTargetTicks(2500);
+            conveyorHandler.startUp(0.4);
+
+        }
+    }
     public void monoLaunch(Ball ball){
         if(!StateMachine.INSTANCE.isStateRunning("LaunchSizeState")) {
             StateMachine.INSTANCE.startAnonymous(new LaunchSizeState(conveyorHandler, launchHandler, intakeHandler, sizingHandler, ball));

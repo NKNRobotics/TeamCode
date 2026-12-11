@@ -18,7 +18,7 @@ public class ConveyorHandler implements NKNComponent {
     public boolean init(Telemetry telemetry, HardwareMap hardwareMap, Gamepad gamepad1, Gamepad gamepad2) {
         lServo = hardwareMap.crservo.get("lLift");
         rServo = hardwareMap.crservo.get("rLift");
-        rServo.setDirection(DcMotorSimple.Direction.REVERSE);
+        //rServo.setDirection(DcMotorSimple.Direction.REVERSE);
         lServo.setDirection(DcMotorSimple.Direction.REVERSE);
         lServo.setPower(0);
         rServo.setPower(0);

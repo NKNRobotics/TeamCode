@@ -27,6 +27,7 @@ public class AbsolutePosition implements NKNComponent {
         this.sensor1 = sensor1;
         this.sensor2 = sensor2;
     }
+
     public AbsolutePosition(FlowSensor sensor1){
         this.sensor1 = sensor1;
         sensor2 = null;
