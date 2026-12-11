@@ -6,17 +6,34 @@ import org.nknsd.teamcode.frameworks.NKNControlScheme;
 import java.util.concurrent.Callable;
 
 public class LaunchControlScheme extends NKNControlScheme {
-    private boolean launchDelay = false;
+    private boolean pollenLaunchDelay = false;
     public Callable<Boolean> startLaunch(){
         return new Callable<Boolean>() {
             @Override
             public Boolean call() throws Exception {
                 boolean button = GamePadHandler.GamepadButtons.Y.detect(gamePadHandler.getGamePad2());
-                if(!launchDelay) {
-                    launchDelay = true;
+                if(!pollenLaunchDelay) {
+                    pollenLaunchDelay = true;
                     return button;
-                } else if (!button && launchDelay){
-                    launchDelay = false;
+                } else if (!button){
+                    pollenLaunchDelay = false;
+                }
+                return false;
+            }
+        };
+    }
+
+    private boolean nectarLaunchDelay = false;
+    public Callable<Boolean> startNectarLaunch(){
+        return new Callable<Boolean>() {
+            @Override
+            public Boolean call() throws Exception {
+                boolean button = GamePadHandler.GamepadButtons.X.detect(gamePadHandler.getGamePad2());
+                if(!nectarLaunchDelay){
+                    nectarLaunchDelay = true;
+                    return button;
+                } else if (!button){
+                    nectarLaunchDelay = false;
                 }
                 return false;
             }

@@ -3,6 +3,7 @@ package org.nknsd.teamcode.autoStates;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.nknsd.teamcode.components.handlers.launch.Ball;
 import org.nknsd.teamcode.components.handlers.launch.BallSystem;
 import org.nknsd.teamcode.components.utility.StateMachine;
 
@@ -21,7 +22,7 @@ public class AutoSimpleLaunchState extends StateMachine.State {
         if (launchNum >= 4) {
             StateMachine.INSTANCE.stopAnonymous(this);
         } else if (!StateMachine.INSTANCE.isStateRunning("MonoLaunchState")) {
-            ballSystem.monoLaunch();
+            ballSystem.monoLaunch(Ball.POLLEN);
             launchNum++;
         }
     }

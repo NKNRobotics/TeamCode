@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.nknsd.teamcode.components.handlers.gamepad.GamePadHandler;
+import org.nknsd.teamcode.components.handlers.launch.Ball;
 import org.nknsd.teamcode.components.handlers.launch.BallSystem;
 import org.nknsd.teamcode.controlSchemes.defaults.LaunchControlScheme;
 import org.nknsd.teamcode.frameworks.NKNComponent;
@@ -16,11 +17,19 @@ public class LaunchDriver implements NKNComponent {
     private LaunchControlScheme launchControlScheme;
     private BallSystem ballSystem;
 
-    Runnable startLaunch = new Runnable(){
+    Runnable startPollenLaunch = new Runnable(){
 
         @Override
         public void run() {
-            ballSystem.monoLaunch();
+            ballSystem.monoLaunch(Ball.POLLEN);
+        }
+    };
+
+    Runnable startNectarLaunch = new Runnable(){
+
+        @Override
+        public void run() {
+            ballSystem.monoLaunch(Ball.NECTAR);
         }
     };
 
@@ -36,7 +45,8 @@ public class LaunchDriver implements NKNComponent {
 
     @Override
     public void start(ElapsedTime runtime, Telemetry telemetry) {
-        gamePadHandler.addListener(launchControlScheme.startLaunch(), startLaunch, "startLaunch");
+        gamePadHandler.addListener(launchControlScheme.startLaunch(), startPollenLaunch, "startPollenLaunch");
+        gamePadHandler.addListener(launchControlScheme.startNectarLaunch(), startNectarLaunch, "startNectarLaunch");
     }
 
     @Override

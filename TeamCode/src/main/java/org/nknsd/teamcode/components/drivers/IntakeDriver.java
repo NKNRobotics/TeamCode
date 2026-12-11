@@ -43,6 +43,15 @@ public class IntakeDriver implements NKNComponent {
 
     };
 
+    Runnable startBackIntake = new Runnable() {
+        @Override
+        public void run() {
+            intakeHandler.startBackIntake(!intakeHandler.backIntakeRunning());
+        }
+    };
+
+
+
     @Override
     public boolean init(Telemetry telemetry, HardwareMap hardwareMap, Gamepad gamepad1, Gamepad gamepad2) {
         return true;
@@ -58,6 +67,7 @@ public class IntakeDriver implements NKNComponent {
         gamePadHandler.addListener(controlScheme.startIntake(), startIntake, "startIntakeSpin");
         gamePadHandler.addListener(controlScheme.reverseIntake(), reverseIntake, "reverseIntakeSpin");
         gamePadHandler.addListener(controlScheme.stopIntake(), stopIntake, "stopIntakeSpin");
+        gamePadHandler.addListener(controlScheme.startBackIntake(), startBackIntake, "startBackIntake");
 //        gamePadHandler.addListener(controlScheme.startIntakeToggle(), startIntake, "startIntakeSpin");
 //        gamePadHandler.addListener(controlScheme.reverseIntakeToggle(), reverseIntake, "reverseIntakeSpin");
 //        gamePadHandler.addListener(controlScheme.scanSlots(), scanSlots, "scanSlots");

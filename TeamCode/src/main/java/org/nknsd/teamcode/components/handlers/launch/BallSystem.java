@@ -2,6 +2,7 @@ package org.nknsd.teamcode.components.handlers.launch;
 
 import org.nknsd.teamcode.components.handlers.intakeTurret.ConveyorHandler;
 import org.nknsd.teamcode.components.handlers.intakeTurret.IntakeHandler;
+import org.nknsd.teamcode.components.handlers.launch.States.LaunchSizeState;
 import org.nknsd.teamcode.components.handlers.launch.States.MonoLaunchState;
 import org.nknsd.teamcode.components.utility.StateMachine;
 
@@ -10,12 +11,13 @@ public class BallSystem {
     private ConveyorHandler conveyorHandler;
     private IntakeHandler intakeHandler;
     private LaunchHandler launchHandler;
+    private LaunchSizingHandler sizingHandler;
 
     private final int confidence = 5;
 
-    public void monoLaunch(){
-        if(!StateMachine.INSTANCE.isStateRunning("MonoLaunchState")) {
-            StateMachine.INSTANCE.startAnonymous(new MonoLaunchState(conveyorHandler, launchHandler, intakeHandler));
+    public void monoLaunch(Ball ball){
+        if(!StateMachine.INSTANCE.isStateRunning("LaunchSizeState")) {
+            StateMachine.INSTANCE.startAnonymous(new LaunchSizeState(conveyorHandler, launchHandler, intakeHandler, sizingHandler, ball));
         }
     }
     public void polyLaunch(){
@@ -31,9 +33,10 @@ public class BallSystem {
 //        StateMachine.INSTANCE.startAnonymous(new StartIntakeState(intakeHandler, conveyorHandler));
     }
 
-    public void link(ConveyorHandler conveyorHandler, IntakeHandler intakeHandler, LaunchHandler launchHandler){
+    public void link(ConveyorHandler conveyorHandler, IntakeHandler intakeHandler, LaunchHandler launchHandler, LaunchSizingHandler sizingHandler){
         this.conveyorHandler = conveyorHandler;
         this.intakeHandler = intakeHandler;
         this.launchHandler = launchHandler;
+        this.sizingHandler = sizingHandler;
     }
 }

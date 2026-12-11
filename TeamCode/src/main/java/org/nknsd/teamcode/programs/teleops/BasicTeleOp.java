@@ -10,6 +10,7 @@ import org.nknsd.teamcode.components.handlers.intakeTurret.IntakeHandler;
 import org.nknsd.teamcode.components.handlers.gamepad.GamePadHandler;
 import org.nknsd.teamcode.components.handlers.launch.BallSystem;
 import org.nknsd.teamcode.components.handlers.launch.LaunchHandler;
+import org.nknsd.teamcode.components.handlers.launch.LaunchSizingHandler;
 import org.nknsd.teamcode.components.motormixers.AbsolutePowerMixer;
 import org.nknsd.teamcode.components.motormixers.MecanumMotorMixer;
 import org.nknsd.teamcode.components.motormixers.PowerInputMixer;
@@ -77,11 +78,14 @@ public class BasicTeleOp extends NKNProgram {
         LaunchHandler launchHandler = new LaunchHandler(0.9, 1.1);
         components.add(launchHandler);
 
+        LaunchSizingHandler sizingHandler = new LaunchSizingHandler();
+        components.add(sizingHandler);
+
         ConveyorHandler conveyorHandler = new ConveyorHandler();
         components.add(conveyorHandler);
 
         BallSystem ballSystem = new BallSystem();
-        ballSystem.link(conveyorHandler, intakeHandler, launchHandler);
+        ballSystem.link(conveyorHandler, intakeHandler, launchHandler, sizingHandler);
         LaunchDriver launchDriver = new LaunchDriver();
         components.add(launchDriver);
         launchDriver.link(gamePadHandler, launchControlScheme, ballSystem);
