@@ -12,7 +12,7 @@ import org.nknsd.teamcode.components.handlers.srs.SRSHubHandler;
 import org.nknsd.teamcode.components.utility.StateMachine;
 import org.nknsd.teamcode.frameworks.NKNComponent;
 import org.nknsd.teamcode.frameworks.NKNProgram;
-import org.nknsd.teamcode.programs.tests.thisYear.lift.ManualLiftTest;
+
 
 import java.util.List;
 

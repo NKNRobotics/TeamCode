@@ -1,9 +1,12 @@
 package org.nknsd.teamcode.programs.tests.thisYear.firing;
 
+import androidx.core.math.MathUtils;
+
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.nknsd.teamcode.components.handlers.intakeTurret.ConveyorHandler;
 import org.nknsd.teamcode.components.handlers.launch.Ball;
 import org.nknsd.teamcode.components.handlers.launch.LaunchHandler;
 import org.nknsd.teamcode.components.handlers.launch.LaunchSizingHandler;
@@ -20,15 +23,17 @@ public class LaunchWithServosTest extends NKNProgram {
 
         final LaunchHandler launchHandler;
         final LaunchSizingHandler servoHandler;
-        final int power;
+        final ConveyorHandler conveyorHandler;
+        final int ticks;
         final int timeMS;
         final String callNext;
         final Ball ball;
 
-        LaunchState(LaunchHandler launchHandler, LaunchSizingHandler servoHandler, int power, int timeMS, String callNext, Ball ball) {
+        LaunchState(LaunchHandler launchHandler, LaunchSizingHandler servoHandler, ConveyorHandler conveyorHandler, int ticks, int timeMS, String callNext, Ball ball) {
             this.launchHandler = launchHandler;
             this.servoHandler = servoHandler;
-            this.power = power;
+            this.conveyorHandler = conveyorHandler;
+            this.ticks = ticks;
             this.timeMS = timeMS;
             this.callNext = callNext;
             this.ball = ball;
@@ -43,9 +48,11 @@ public class LaunchWithServosTest extends NKNProgram {
 
         @Override
         protected void started() {
-            launchHandler.setTargetTicks(power);
+            launchHandler.setTargetTicks(ticks);
             launchHandler.setEnabled(true);
             servoHandler.setLaunchSpacing(ball);
+            launchHandler.setLaunchAngle(0);
+            conveyorHandler.startUp(1);
         }
 
         @Override
@@ -64,13 +71,17 @@ public class LaunchWithServosTest extends NKNProgram {
         components.add(servoHandler);
         telemetryEnabled.add(servoHandler);
 
+        ConveyorHandler convayerHandler = new ConveyorHandler();
+        components.add(convayerHandler);
+        telemetryEnabled.add(convayerHandler);
+
         components.add(StateMachine.INSTANCE);
         telemetryEnabled.add(StateMachine.INSTANCE);
 
-        StateMachine.INSTANCE.addState("pollen", new LaunchState(launchHandler, servoHandler, 0, 4000, "none2", Ball.POLLEN));
-        StateMachine.INSTANCE.addState("none2", new LaunchState(launchHandler, servoHandler, 0, 4000, "nectar", Ball.NONE));
-        StateMachine.INSTANCE.addState("nectar", new LaunchState(launchHandler, servoHandler, 0, 4000, "none", Ball.NECTAR));
-        StateMachine.INSTANCE.addState("none", new LaunchState(launchHandler, servoHandler, 0, 4000, "pollen", Ball.NONE));
-        StateMachine.INSTANCE.startState("nectar");
+        StateMachine.INSTANCE.addState("pollen", new LaunchState(launchHandler, servoHandler, convayerHandler, 1800, 6000, "none2", Ball.POLLEN));
+        StateMachine.INSTANCE.addState("none2", new LaunchState(launchHandler, servoHandler, convayerHandler, 1800, 6000, "nectar", Ball.NONE));
+        StateMachine.INSTANCE.addState("nectar", new LaunchState(launchHandler, servoHandler, convayerHandler, 2500, 6000, "none", Ball.NECTAR));
+        StateMachine.INSTANCE.addState("none", new LaunchState(launchHandler, servoHandler, convayerHandler, 1800, 6000, "pollen", Ball.NONE));
+        StateMachine.INSTANCE.startState("none");
     }
 }

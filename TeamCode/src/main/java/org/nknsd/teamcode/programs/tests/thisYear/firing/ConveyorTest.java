@@ -12,7 +12,7 @@ import org.nknsd.teamcode.frameworks.NKNProgram;
 
 import java.util.List;
 
-@TeleOp(name = "ConveyorServoTest", group = "Tests")
+@TeleOp(name = "Conveyor and Intake Test", group = "Tests")
 public class ConveyorTest extends NKNProgram {
 
     static class StartConveyorsState extends StateMachine.State {
