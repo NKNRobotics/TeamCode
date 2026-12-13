@@ -18,13 +18,13 @@ public class BallSystem {
         if(ball == Ball.NONE){
 
             sizingHandler.setLaunchSpacing(Ball.NONE);
-            launchHandler.setTargetTicks(1800);
+            launchHandler.setTargetTicks(850);
             conveyorHandler.startUp(1);
 
         } else if (ball == Ball.POLLEN) {
 
             sizingHandler.setLaunchSpacing(Ball.POLLEN);
-            launchHandler.setTargetTicks(1800);
+            launchHandler.setTargetTicks(850);
             conveyorHandler.startUp(0.4);
         } else {
             sizingHandler.setLaunchSpacing(Ball.NECTAR);
@@ -47,6 +47,10 @@ public class BallSystem {
     public void intakeToLaunch(){
 
     }
+    public void stopConveyor(){
+        conveyorHandler.startUp(0);
+    }
+
     public void intake(){
 //        StateMachine.INSTANCE.startAnonymous(new StartIntakeState(intakeHandler, conveyorHandler));
     }

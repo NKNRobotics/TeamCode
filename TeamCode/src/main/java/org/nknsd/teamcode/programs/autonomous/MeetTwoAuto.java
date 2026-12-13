@@ -43,18 +43,18 @@ public class MeetTwoAuto extends NKNProgram {
         powerInputMixer.link(absolutePowerMixer, mecanumMotorMixer);
 
         //Sensors
-        TouchSensor touchSensor1 = new TouchSensor("limitSwitch1");
-        TouchSensor touchSensor2 = new TouchSensor("limitSwitch2");
-        components.add(touchSensor1);
-        components.add(touchSensor2);
-        FlowSensor flowSensor = new FlowSensor("flowSens");
-        components.add(flowSensor);
-        AbsolutePosition absolutePosition = new AbsolutePosition(flowSensor);
-        components.add(absolutePosition);
-        AprilTagSensor3d aprilTagSensor3d = new AprilTagSensor3d();
-        components.add(aprilTagSensor3d);
-        CameraFlowFuser cameraFlowFuser = new CameraFlowFuser(flowSensor, aprilTagSensor3d);
-        components.add(cameraFlowFuser);
+//        TouchSensor touchSensor1 = new TouchSensor("limitSwitch1");
+//        TouchSensor touchSensor2 = new TouchSensor("limitSwitch2");
+//        components.add(touchSensor1);
+//        components.add(touchSensor2);
+//        FlowSensor flowSensor = new FlowSensor("flowSens");
+//        components.add(flowSensor);
+//        AbsolutePosition absolutePosition = new AbsolutePosition(flowSensor);
+//        components.add(absolutePosition);
+//        AprilTagSensor3d aprilTagSensor3d = new AprilTagSensor3d();
+//        components.add(aprilTagSensor3d);
+//        CameraFlowFuser cameraFlowFuser = new CameraFlowFuser(flowSensor, aprilTagSensor3d);
+//        components.add(cameraFlowFuser);
 
         //Intake
         IntakeHandler intakeHandler = new IntakeHandler();
@@ -68,16 +68,15 @@ public class MeetTwoAuto extends NKNProgram {
         //Launcher
         LaunchHandler launchHandler = new LaunchHandler(0.95, 1.05);
         components.add(launchHandler);
-        BallSorter ballSorter = new BallSorter();
-        ballSorter.link(touchSensor1, touchSensor2);
-        components.add(ballSorter);
+//        BallSorter ballSorter = new BallSorter();
+//        ballSorter.link(touchSensor1, touchSensor2);
+//        components.add(ballSorter);
         LaunchSizingHandler sizingHandler = new LaunchSizingHandler();
         components.add(sizingHandler);
         BallSystem ballSystem = new BallSystem();
         ballSystem.link(conveyorHandler, intakeHandler, launchHandler, sizingHandler);
 
         StateMachine.INSTANCE.startAnonymous(new AutoTimedForwardState(powerInputMixer, 500,
-                new AutoSimpleLaunchState(ballSystem,
-                        new AutoTimedForwardState(powerInputMixer, 500))));
+                new AutoSimpleLaunchState(ballSystem)));
     }
 }

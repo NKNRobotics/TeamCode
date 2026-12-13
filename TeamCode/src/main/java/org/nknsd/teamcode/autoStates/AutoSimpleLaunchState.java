@@ -16,23 +16,33 @@ public class AutoSimpleLaunchState extends StateMachine.State {
         this.nextState = nextState;
         this.ballSystem = ballSystem;
     }
+    public AutoSimpleLaunchState(BallSystem ballSystem){
+        this.ballSystem = ballSystem;
+        nextState = null;
+    }
 
+    boolean once = false;
     @Override
     protected void run(ElapsedTime runtime, Telemetry telemetry) {
-        if (launchNum >= 4) {
-            StateMachine.INSTANCE.stopAnonymous(this);
-        } else if (!StateMachine.INSTANCE.isStateRunning("MonoLaunchState")) {
-            ballSystem.monoLaunch(Ball.POLLEN);
-            launchNum++;
+        if(runtime.milliseconds() - startTimeMS > 1000 && !once){
+            once = true;
+            ballSystem.launchWithSizeTEMP(Ball.POLLEN);
         }
+        if(runtime.milliseconds() - startTimeMS > 5000){
+            StateMachine.INSTANCE.stopAnonymous(this);
+        }
+
     }
 
     @Override
     protected void started() {
+        ballSystem.launchWithSizeTEMP(Ball.POLLEN);
     }
 
     @Override
     protected void stopped() {
-        StateMachine.INSTANCE.startAnonymous(nextState);
+        if(nextState != null) {
+            StateMachine.INSTANCE.startAnonymous(nextState);
+        }
     }
 }

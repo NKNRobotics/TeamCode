@@ -53,6 +53,13 @@ public class LaunchDriver implements NKNComponent {
             ballSystem.launchWithSizeTEMP(Ball.NONE);
         }
     };
+
+    Runnable stopConveyor = new Runnable() {
+        @Override
+        public void run() {
+            ballSystem.stopConveyor();
+        }
+    };
     @Override
     public boolean init(Telemetry telemetry, HardwareMap hardwareMap, Gamepad gamepad1, Gamepad gamepad2) {
         return true;
@@ -68,6 +75,7 @@ public class LaunchDriver implements NKNComponent {
         gamePadHandler.addListener(launchControlScheme.startLaunch(), startPollenLaunch, "startPollenLaunch");
         gamePadHandler.addListener(launchControlScheme.startNectarLaunch(), startNectarLaunch, "startNectarLaunch");
         gamePadHandler.addListener(launchControlScheme.stopLaunch(), stopLaunch, "stopLaunch");
+        gamePadHandler.addListener(launchControlScheme.stopConveyor(), stopConveyor, "stopConveyor");
     }
 
     @Override

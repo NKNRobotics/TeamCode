@@ -18,8 +18,7 @@ import org.nknsd.teamcode.frameworks.NKNProgram;
 
 import java.util.List;
 
-@Disabled
-@Autonomous(name = "Meet One Auto NO LAUNCH")
+@Autonomous(name = "Auto NO LAUNCH")
 public class MeetOneAutoNoLaunch extends NKNProgram {
 
     @Override

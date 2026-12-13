@@ -55,7 +55,7 @@ public class LaunchHandler implements NKNComponent {
         rightLaunch.setVelocityPIDFCoefficients(lP, lI, 0, lF);
         leftLaunch.setPositionPIDFCoefficients(5);
         rightLaunch.setPositionPIDFCoefficients(5);
-        setTargetTicks(1500);
+        setTargetTicks(850);
         setLaunchAngle(1);
         return true;
     }

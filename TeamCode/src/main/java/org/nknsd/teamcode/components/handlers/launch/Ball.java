@@ -3,9 +3,9 @@ package org.nknsd.teamcode.components.handlers.launch;
 public enum Ball {
 
    ////launch speed for nectar is
-    NECTAR(.65f),
+    NECTAR(.55f),
     ////launch speed for pollen is
-    POLLEN(.15f),
+    POLLEN(.1f),
     NONE(0);
 
     private final float servoPosition;

@@ -41,14 +41,14 @@ public class LaunchControlScheme extends NKNControlScheme {
     }
 
     private boolean activelyLaunching;
-    public Callable<Boolean> stopLaunch(){
+    public Callable<Boolean> stopLaunch() {
         return new Callable<Boolean>() {
             @Override
             public Boolean call() throws Exception {
                 boolean button = GamePadHandler.GamepadButtons.Y.detect((gamePadHandler.getGamePad2())) || GamePadHandler.GamepadButtons.X.detect(gamePadHandler.getGamePad2());
-                if(!activelyLaunching && button){
+                if (!activelyLaunching && button) {
                     activelyLaunching = true;
-                } else if (activelyLaunching && !button){
+                } else if (activelyLaunching && !button) {
                     activelyLaunching = false;
                     return true;
                 }
@@ -56,6 +56,7 @@ public class LaunchControlScheme extends NKNControlScheme {
             }
         };
     }
+
 //    public Callable<Boolean> startConveyor(){
 //        return new Callable<Boolean>() {
 //            @Override
@@ -72,13 +73,14 @@ public class LaunchControlScheme extends NKNControlScheme {
 //            }
 //        };
 //    }
-//    public Callable<Boolean> stopConveyor(){
-//        return new Callable<Boolean>() {
-//            @Override
-//            public Boolean call() throws Exception {
-//                return GamePadHandler.GamepadButtons.DPAD_LEFT.detect(gamePadHandler.getGamePad2());
-//            }
-//        };
-//    }
+
+    public Callable<Boolean> stopConveyor(){
+        return new Callable<Boolean>() {
+            @Override
+            public Boolean call() throws Exception {
+                return GamePadHandler.GamepadButtons.B.detect(gamePadHandler.getGamePad2());
+            }
+        };
+    }
 
 }
