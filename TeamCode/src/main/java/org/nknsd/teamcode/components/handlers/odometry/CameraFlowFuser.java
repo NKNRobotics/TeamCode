@@ -1,41 +1,50 @@
 package org.nknsd.teamcode.components.handlers.odometry;
 
-import android.util.Log;
-
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.sparkfun.SparkFunOTOS;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import com.qualcomm.robotcore.util.RobotLog;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
-import org.firstinspires.ftc.robotcore.external.matrices.ColumnMatrixF;
-import org.firstinspires.ftc.robotcore.external.matrices.DenseMatrixF;
 import org.firstinspires.ftc.robotcore.external.matrices.GeneralMatrixF;
-import org.firstinspires.ftc.robotcore.external.matrices.MatrixF;
-import org.firstinspires.ftc.robotcore.external.matrices.RowMatrixF;
-import org.firstinspires.ftc.robotcore.external.matrices.VectorF;
-import org.nknsd.teamcode.components.handlers.srs.SRSHub;
 import org.nknsd.teamcode.components.sensors.AprilTagPosition;
 import org.nknsd.teamcode.components.sensors.AprilTagSensor3d;
 import org.nknsd.teamcode.components.sensors.FlowSensor;
 import org.nknsd.teamcode.frameworks.NKNComponent;
 
-import java.util.Arrays;
-
 public class CameraFlowFuser implements NKNComponent {
 
     private final static int SAMPLE_TIME_MS = 25;
 
+    /**
+     * the correct initialization code for CameraFlowFuser
+     * @param adjust_x x value to adjust by in inches.
+     * @param adjust_y y value to adjust by in inches.
+     * @param adjust_h heading value to adjust by in radians.
+     * @param absolutePosition absolutePosition
+     * @param aprilSensor aprilTagSensor
+     */
+    public CameraFlowFuser(double adjust_x, double adjust_y, double adjust_h, AbsolutePosition absolutePosition, AprilTagSensor3d aprilSensor){
+        posAdjustment = new SparkFunOTOS.Pose2D(adjust_x, adjust_y, adjust_h);
+        this.absolutePosition = absolutePosition;
+        this.aprilSensor = aprilSensor;
+    }
 
-    private SparkFunOTOS.Pose2D pos = new SparkFunOTOS.Pose2D(0, 0, 0);
-    private SparkFunOTOS.Pose2D posAdjustment = new SparkFunOTOS.Pose2D(0,0,0);
+    /**
+     * DEPRECATED DO NOT USE IN ANY FUTURE CLASSES.
+     * @param flowSensor
+     * @param aprilSensor
+     */
+    public CameraFlowFuser(FlowSensor flowSensor, AprilTagSensor3d aprilSensor) {
+        posAdjustment = new SparkFunOTOS.Pose2D(0, 0, 0);
+        this.aprilSensor = aprilSensor;
+    }
+    private SparkFunOTOS.Pose2D posAdjustment;
+    private SparkFunOTOS.Pose2D currentPos = new SparkFunOTOS.Pose2D(posAdjustment.x, posAdjustment.y, posAdjustment.h);
 
-    private SparkFunOTOS.Pose2D velocity = new SparkFunOTOS.Pose2D(0, 0, 0);
+    AbsolutePosition absolutePosition;
 
-    FlowSensor flowSensor;
     AprilTagSensor3d aprilSensor;
 
     //the tag position arrays are simply for easier access
@@ -46,10 +55,6 @@ public class CameraFlowFuser implements NKNComponent {
     AprilTagPosition[] backRed = new AprilTagPosition[4];
     AprilTagPosition[] frontRed = new AprilTagPosition[4];
 
-    public CameraFlowFuser(FlowSensor flowSensor, AprilTagSensor3d aprilSensor) {
-        this.flowSensor = flowSensor;
-        this.aprilSensor = aprilSensor;
-    }
 
     @Override
     public boolean init(Telemetry telemetry, HardwareMap hardwareMap, Gamepad gamepad1, Gamepad gamepad2) {
@@ -81,13 +86,12 @@ public class CameraFlowFuser implements NKNComponent {
     public void loop(ElapsedTime runtime, Telemetry telemetry) {
         getAprilTags();
 
-        pos = new SparkFunOTOS.Pose2D(
-                flowSensor.getPosition().x + posAdjustment.x,
-                flowSensor.getPosition().y + posAdjustment.y,
-                flowSensor.getPosition().h + posAdjustment.h
+        double[] relativePos = absolutePosition.getDoublePosition();
+        currentPos = new SparkFunOTOS.Pose2D(
+                relativePos[0] + posAdjustment.x,
+                relativePos[1] + posAdjustment.y,
+                relativePos[2] + posAdjustment.h
         );
-
-//        velocity =
     }
 
     @Override
@@ -96,6 +100,7 @@ public class CameraFlowFuser implements NKNComponent {
         telemetry.addData("frontBlue up: ",hiveFacingUp(frontBlue));
         telemetry.addData("backRed up: ",hiveFacingUp(backRed));
         telemetry.addData("frontRed up: ",hiveFacingUp(frontRed));
+        telemetry.addData("adjustedPosition: ", currentPos.toString());
     }
 
     //should be called at the start of every loop or elsewhere if needed.
@@ -149,15 +154,6 @@ public class CameraFlowFuser implements NKNComponent {
         else { return hiveFacingUp(backBlue);}
     }
 
-    /**
-     *
-     * @return the current velocity of the robot based on the flow sensor.
-     */
-    public SparkFunOTOS.Pose2D getVelocity(){
-        return null;
-    }
-
-
 
     /// @param roll roll in radians
     /// @param pitch pitch in radians
@@ -187,16 +183,17 @@ public class CameraFlowFuser implements NKNComponent {
         return rotationMatrix;
     }
 
-    private SparkFunOTOS.Pose2D getPosition() {
-        return flowSensor.getPosition();
+
+    public double[] getDoublePosition(){
+        double[] positions = new double[3];
+        positions[0] = currentPos.x;
+        positions[1] = currentPos.y;
+        positions[2] = currentPos.h;
+        return positions;
     }
-//    public double[] getDoublePosition(){
-//        double[] positions = new double[3];
-//        positions[0] = Pos.x;
-//        positions[1] = Pos.y;
-//        positions[2] = Pos.h;
-//        return positions;
-//
-//
-//    }
+
+    public double[] getVelocity(){
+        SparkFunOTOS.Pose2D vel = absolutePosition.getVelocity();
+        return new double[]{vel.x, vel.y, vel.h};
+    }
 }

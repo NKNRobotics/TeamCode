@@ -14,13 +14,12 @@ public class AbsolutePosition implements NKNComponent {
     private final static int SAMPLE_TIME_MS = 25;
 
     private SparkFunOTOS.Pose2D avPos = new SparkFunOTOS.Pose2D(0, 0, 0);
-
-
     private SparkFunOTOS.Pose2D velocity = new SparkFunOTOS.Pose2D();
 
     final FlowSensor sensor1;
     final FlowSensor sensor2;
     private double lastReadTime;
+
 
 
     public AbsolutePosition(FlowSensor sensor1, FlowSensor sensor2) {
