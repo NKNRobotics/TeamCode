@@ -17,10 +17,12 @@ public class CameraFlowFuser implements NKNComponent {
 
     private final static int SAMPLE_TIME_MS = 25;
 
+
+
     /**
      * the correct initialization code for CameraFlowFuser
-     * @param adjust_x x value to adjust by in inches.
-     * @param adjust_y y value to adjust by in inches.
+     * @param adjust_x x value to adjust by in inches. (x represents the length of the field regardless of robot perspective)
+     * @param adjust_y y value to adjust by in inches. (y represents the height of the field regardless of robot perspective)
      * @param adjust_h heading value to adjust by in radians.
      * @param absolutePosition absolutePosition
      * @param aprilSensor aprilTagSensor
@@ -29,6 +31,10 @@ public class CameraFlowFuser implements NKNComponent {
         posAdjustment = new SparkFunOTOS.Pose2D(adjust_x, adjust_y, adjust_h);
         this.absolutePosition = absolutePosition;
         this.aprilSensor = aprilSensor;
+        currentPos = new SparkFunOTOS.Pose2D(
+                (posAdjustment.x * Math.cos(posAdjustment.h) - (posAdjustment.y * Math.sin(posAdjustment.h))),
+                (posAdjustment.x * Math.sin(posAdjustment.h) + (posAdjustment.y * Math.cos(posAdjustment.h))),
+                posAdjustment.h);
     }
 
     /**
@@ -39,12 +45,13 @@ public class CameraFlowFuser implements NKNComponent {
     public CameraFlowFuser(FlowSensor flowSensor, AprilTagSensor3d aprilSensor) {
         posAdjustment = new SparkFunOTOS.Pose2D(0, 0, 0);
         this.aprilSensor = aprilSensor;
+        currentPos = posAdjustment;
     }
+
     private SparkFunOTOS.Pose2D posAdjustment;
-    private SparkFunOTOS.Pose2D currentPos = new SparkFunOTOS.Pose2D(posAdjustment.x, posAdjustment.y, posAdjustment.h);
-
+    //because it is a rotation, we must do rotation math! hooray. What fun.
+    private SparkFunOTOS.Pose2D currentPos;
     AbsolutePosition absolutePosition;
-
     AprilTagSensor3d aprilSensor;
 
     //the tag position arrays are simply for easier access
@@ -85,13 +92,8 @@ public class CameraFlowFuser implements NKNComponent {
     @Override
     public void loop(ElapsedTime runtime, Telemetry telemetry) {
         getAprilTags();
+        currentPos = new SparkFunOTOS.Pose2D();
 
-        double[] relativePos = absolutePosition.getDoublePosition();
-        currentPos = new SparkFunOTOS.Pose2D(
-                relativePos[0] + posAdjustment.x,
-                relativePos[1] + posAdjustment.y,
-                relativePos[2] + posAdjustment.h
-        );
     }
 
     @Override
@@ -123,6 +125,24 @@ public class CameraFlowFuser implements NKNComponent {
         frontBlue[0] = aprilSensor.getTag45();
     }
 
+    private SparkFunOTOS.Pose2D getNextPosition(SparkFunOTOS.Pose2D relativePos){
+        SparkFunOTOS.Pose2D position = new SparkFunOTOS.Pose2D(
+                (relativePos.x * Math.cos(posAdjustment.h) - (relativePos.y * Math.sin(posAdjustment.h))),
+                (relativePos.x * Math.sin(posAdjustment.h) + (relativePos.y * Math.cos(posAdjustment.h))),
+                relativePos.h + posAdjustment.h);
+
+        return position;
+    }
+
+    /**
+     * literally does nothing right now. What we *want* to do is constantly adjust the pos adjustment when
+     * the robot is moving with the camera in order to understand where we are on the field better.
+     * Filter filter filter.
+     * @return did it adjust the position or not.
+     */
+    public boolean autoAdjustPosition(){
+        return false;
+    }
     /// private version of hiveFacingUp as the public version shouldn't access the april tag positions
     ///
     /// determines if a collection of april tags are in an up or down position
@@ -149,8 +169,8 @@ public class CameraFlowFuser implements NKNComponent {
     /// @return
     public boolean hiveFacingUp(boolean redHive, boolean frontHive){
         if(redHive && frontHive){ return hiveFacingUp(frontRed);}
-        else if(redHive && !frontHive){ return hiveFacingUp(backRed);}
-        else if(!redHive && frontHive){ return hiveFacingUp(frontBlue);}
+        else if(redHive){ return hiveFacingUp(backRed);}
+        else if(frontHive){ return hiveFacingUp(frontBlue);}
         else { return hiveFacingUp(backBlue);}
     }
 
@@ -183,7 +203,9 @@ public class CameraFlowFuser implements NKNComponent {
         return rotationMatrix;
     }
 
-
+    public SparkFunOTOS.Pose2D getPosition(){
+        return currentPos;
+    }
     public double[] getDoublePosition(){
         double[] positions = new double[3];
         positions[0] = currentPos.x;
@@ -192,8 +214,7 @@ public class CameraFlowFuser implements NKNComponent {
         return positions;
     }
 
-    public double[] getVelocity(){
-        SparkFunOTOS.Pose2D vel = absolutePosition.getVelocity();
-        return new double[]{vel.x, vel.y, vel.h};
+    public SparkFunOTOS.Pose2D getVelocity(){
+        return absolutePosition.getVelocity();
     }
 }

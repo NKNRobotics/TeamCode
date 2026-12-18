@@ -1,6 +1,5 @@
 package org.nknsd.teamcode.components.handlers.odometry;
 
-import com.qualcomm.hardware.sparkfun.SparkFunOTOS;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -14,14 +13,14 @@ public class FlowSensorTargeter implements NKNComponent {
     private CameraFlowFuser cameraFlowFuser;
 
     private DoublePoint targetBasket;
-    private final  boolean allianceRed;
+    private final boolean allianceRed;
 
     public FlowSensorTargeter(boolean allianceRed) {
         this.allianceRed = allianceRed;
     }
     @Override
     public boolean init(Telemetry telemetry, HardwareMap hardwareMap, Gamepad gamepad1, Gamepad gamepad2) {
-        targetBasket = FieldPositions.FRONT_HIVE.getFieldPosition();
+        setTargetBasket(FieldPositions.FRONT_HIVE);
         return true;
     }
 
@@ -60,19 +59,30 @@ public class FlowSensorTargeter implements NKNComponent {
      * @param basket the target basket. From FieldPositions
      */
     public void setTargetBasket(FieldPositions basket){
-        if(allianceRed){
-            targetBasket = basket.getFieldPosition();
-        } else {
-            DoublePoint doublePoint = basket.getFieldPosition();
-            doublePoint.setX(144 - doublePoint.getX());
-            targetBasket = doublePoint;
-        }
+        targetBasket = basket.getFieldPosition(allianceRed);
     }
 
     public double targetTurretRotation(){
         DoublePoint positionDiff = new DoublePoint(targetBasket.getX() - cameraFlowFuser.getDoublePosition()[0], targetBasket.getY() - cameraFlowFuser.getDoublePosition()[1]);
 
         return Math.atan(positionDiff.getY() / positionDiff.getX()) - cameraFlowFuser.getDoublePosition()[2];
+    }
+
+    public double hiveGroundDistance(){
+        double x = targetBasket.getX() - cameraFlowFuser.getDoublePosition()[0];
+        double y = targetBasket.getY() - cameraFlowFuser.getDoublePosition()[1];
+
+        return Math.sqrt((x * x) + (y * y));
+    }
+
+    double launchHeightInches = 16;
+    //hiveHeight represents the height of the lower opening on the hive (it is assumed that the hive is facing upwards).
+    double hiveHeight = 54;
+    public double hiveAngle(){
+        double height = hiveHeight - launchHeightInches;
+        double distance = hiveGroundDistance();
+
+        return Math.atan(height / distance);
     }
 
     public void link(CameraFlowFuser cameraFlowFuser){

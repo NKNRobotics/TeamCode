@@ -1,9 +1,9 @@
 package org.nknsd.teamcode.programs.parts;
 
-import org.nknsd.teamcode.autoStates.AutoLaunchAllState;
+import org.nknsd.teamcode.autoStates.outdatedStates.AutoLaunchAllState;
 import org.nknsd.teamcode.autoStates.AutoMoveToPosState;
-import org.nknsd.teamcode.autoStates.AutoReadPatternState;
-import org.nknsd.teamcode.autoStates.AutoTargetState;
+import org.nknsd.teamcode.autoStates.outdatedStates.AutoReadPatternState;
+import org.nknsd.teamcode.autoStates.outdatedStates.AutoTargetState;
 import org.nknsd.teamcode.components.handlers.artifact.ArtifactSystem;
 import org.nknsd.teamcode.components.handlers.launch.old.FiringSystem;
 import org.nknsd.teamcode.components.handlers.odometry.AbsolutePosition;

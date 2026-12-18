@@ -1,17 +1,12 @@
-package org.nknsd.teamcode.autoStates;
+package org.nknsd.teamcode.autoStates.outdatedStates;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.nknsd.teamcode.components.handlers.artifact.ArtifactSystem;
-import org.nknsd.teamcode.components.handlers.color.BallColor;
-import org.nknsd.teamcode.components.handlers.odometry.AbsolutePosition;
-import org.nknsd.teamcode.components.handlers.vision.ID;
 import org.nknsd.teamcode.components.motormixers.AutoPositioner;
 import org.nknsd.teamcode.components.utility.PositionTransform;
 import org.nknsd.teamcode.components.utility.StateMachine;
 import org.nknsd.teamcode.components.utility.feedbackcontroller.PidController;
-import org.opencv.core.Mat;
 
 public class AutoIntakeFromLoadingZoneState extends StateMachine.State {
     private final AutoPositioner autoPositioner;

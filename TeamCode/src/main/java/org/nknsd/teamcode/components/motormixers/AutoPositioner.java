@@ -4,10 +4,10 @@ import com.qualcomm.hardware.sparkfun.SparkFunOTOS;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import com.qualcomm.robotcore.util.RobotLog;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.nknsd.teamcode.components.handlers.odometry.AbsolutePosition;
+import org.nknsd.teamcode.components.handlers.odometry.CameraFlowFuser;
 import org.nknsd.teamcode.components.utility.feedbackcontroller.PidController;
 import org.nknsd.teamcode.frameworks.NKNComponent;
 
@@ -16,6 +16,7 @@ public class AutoPositioner implements NKNComponent {
     private PidController pidControllerY;
     private PidController pidControllerH;
     private PowerInputMixer powerInputMixer;
+    private CameraFlowFuser cameraFlowFuser;
     private AbsolutePosition absolutePosition;
 
     SparkFunOTOS.Pose2D errorDelta = new SparkFunOTOS.Pose2D(0, 0, 0);
@@ -110,7 +111,12 @@ public class AutoPositioner implements NKNComponent {
     public void loop(ElapsedTime runtime, Telemetry telemetry) {
 
         if (enableX || enableY || enableH) {
-            SparkFunOTOS.Pose2D current = absolutePosition.getPosition();
+            SparkFunOTOS.Pose2D current;
+            if(cameraFlowFuser != null){
+                current = cameraFlowFuser.getPosition();
+            } else {
+                current = absolutePosition.getPosition();
+            }
 //        RobotLog.v("current: x " + current.x + ", y " + current.y + ", h " + current.h);
 //        RobotLog.v("target: x " + target.x + ", y " + target.y + ", h " + target.h);
             current.h = current.h % (2 * Math.PI);
@@ -160,8 +166,19 @@ public class AutoPositioner implements NKNComponent {
         telemetry.addData("enabled x, y, h", enableX + ", " + enableY + ", " + enableH);
     }
 
+    /**
+     * Absolute Position is relative to the robot instead of the field and is now outdated.
+     * It is recommended to instead use Camera Flow Fuser
+     * @param powerInputMixer
+     * @param absolutePosition
+     */
     public void link(PowerInputMixer powerInputMixer, AbsolutePosition absolutePosition) {
         this.powerInputMixer = powerInputMixer;
         this.absolutePosition = absolutePosition;
+    }
+
+    public void link(PowerInputMixer powerInputMixer, CameraFlowFuser cameraFlowFuser) {
+        this.powerInputMixer = powerInputMixer;
+        this.cameraFlowFuser = cameraFlowFuser;
     }
 }

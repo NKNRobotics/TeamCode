@@ -14,7 +14,7 @@ public class FlowSensor implements NKNComponent {
 
 
     private SparkFunOTOS odometry;
-    final SparkFunOTOS.Pose2D offset = new SparkFunOTOS.Pose2D(0, 0, -Math.PI / 2);
+    final SparkFunOTOS.Pose2D offset;
     final String sensorName;
     final double multiplier;
 
@@ -22,12 +22,29 @@ public class FlowSensor implements NKNComponent {
     public FlowSensor(String sensorName, double multiplier) {
         this.sensorName = sensorName;
         this.multiplier = multiplier;
+        offset = new SparkFunOTOS.Pose2D(0, 0, -Math.PI / 2);
+    }
+
+    /**
+     * Initializer with offset.
+     * The offset for the current robot is UNKNOWN
+     * the offset for the practice robot is UNKNOWN
+     * @param sensorName self-explanatory
+     * @param offset the x, y, and heading offset to give the flow sensor.
+     */
+    public FlowSensor(String sensorName, SparkFunOTOS.Pose2D offset) {
+        this.sensorName = sensorName;
+        this.offset = offset;
+        multiplier = 1;
     }
 
     public FlowSensor(String sensorName) {
         this.sensorName = sensorName;
+        offset = new SparkFunOTOS.Pose2D(0,0,-Math.PI / 2);
         multiplier = 1;
     }
+
+
 
     private void configureSensor() {
         odometry.setLinearUnit(DistanceUnit.INCH);

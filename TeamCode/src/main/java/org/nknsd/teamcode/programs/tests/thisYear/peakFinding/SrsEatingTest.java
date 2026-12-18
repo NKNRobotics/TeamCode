@@ -3,8 +3,7 @@ package org.nknsd.teamcode.programs.tests.thisYear.peakFinding;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.nknsd.teamcode.autoStates.AutoMoveToPosState;
-import org.nknsd.teamcode.autoStates.AutoSlotCheck;
+import org.nknsd.teamcode.autoStates.outdatedStates.AutoSlotCheck;
 import org.nknsd.teamcode.components.handlers.srs.SRSIntakeState;
 import org.nknsd.teamcode.components.utility.RobotVersion;
 import org.nknsd.teamcode.components.utility.StateMachine;

@@ -1,40 +1,44 @@
-package org.nknsd.teamcode.autoStates;
+package org.nknsd.teamcode.autoStates.outdatedStates;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
+import com.qualcomm.robotcore.util.RobotLog;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.nknsd.teamcode.components.handlers.artifact.ArtifactSystem;
-import org.nknsd.teamcode.components.handlers.color.BallColor;
-import org.nknsd.teamcode.components.handlers.vision.ID;
+import org.nknsd.teamcode.components.handlers.launch.old.FiringSystem;
 import org.nknsd.teamcode.components.utility.StateMachine;
 
-public class AutoIntakeAllState extends StateMachine.State {
-    private final ArtifactSystem artifactSystem;
+public class AutoTargetState extends StateMachine.State {
+    private final FiringSystem firingSystem;
+    private final boolean killWhenTargeted;
     private final String[] toStopOnEnd;
     private final String[] toStartOnEnd;
 
-    public AutoIntakeAllState(ArtifactSystem artifactSystem, String[] toStopOnEnd, String[] toStartOnEnd) {
-        this.artifactSystem = artifactSystem;
+    public AutoTargetState(FiringSystem firingSystem, boolean killWhenTargeted, String[] toStopOnEnd, String[] toStartOnEnd) {
+        this.firingSystem = firingSystem;
+        this.killWhenTargeted = killWhenTargeted;
         this.toStopOnEnd = toStopOnEnd;
         this.toStartOnEnd = toStartOnEnd;
     }
 
     @Override
     protected void run(ElapsedTime runtime, Telemetry telemetry) {
-        if (artifactSystem.isReady()) {
+        if (firingSystem.isReady() && killWhenTargeted) {
             StateMachine.INSTANCE.stopAnonymous(this);
+            RobotLog.v("ending target state");
+        }
+        if (firingSystem.isReady()) {
+            RobotLog.v("AHA! target targeted");
         }
     }
 
     @Override
     protected void started() {
-        artifactSystem.intakeUntilFull();
-
+        firingSystem.lockTarget(true);
     }
 
     @Override
     protected void stopped() {
-        artifactSystem.stopIntake();
+        firingSystem.lockTarget(false);
         for (String stateName : this.toStopOnEnd) {
             StateMachine.INSTANCE.stopState(stateName);
         }

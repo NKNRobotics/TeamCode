@@ -7,8 +7,8 @@ import org.nknsd.teamcode.components.utility.DoublePoint;
  * with the (0, 0) position being the red audience corner of the field
  */
 public enum FieldPositions {
-    FRONT_HIVE(new DoublePoint(48, 72)),
-    BACK_HIVE(new DoublePoint(48, 60)),
+    FRONT_HIVE(new DoublePoint(60, 60)),
+    BACK_HIVE(new DoublePoint(60, 84)),
     FRONT_LAUNCH(new DoublePoint(48, 24)),
     BACK_LAUNCH(new DoublePoint(48, 96)),
     PARK_FRONT(new DoublePoint(0, 0)),
@@ -27,11 +27,17 @@ public enum FieldPositions {
     public DoublePoint getFieldPosition(){return fieldPosition;}
 
     /**
-     * if we are on the blue team, we reflect all values
-     * @param redSide
-     * @return
+     * if we are on the blue team, we subtract all values from 144
+     * @param redSide "Is the field position on the red side"
+     * @return field position of the thing
      */
     public DoublePoint getFieldPosition(boolean redSide){
+        if(redSide){
+            return fieldPosition;
+        } else {
+            fieldPosition.setX(144 - fieldPosition.getX());
+            fieldPosition.setY(144 - fieldPosition.getY());
+        }
         return fieldPosition;
     }
 
